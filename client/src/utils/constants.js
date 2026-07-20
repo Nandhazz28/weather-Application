@@ -1,4 +1,6 @@
-export const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || "http://localhost:5000/api";
+export const API_BASE_URL =
+  import.meta.env.VITE_API_BASE_URL ||
+  "https://weather-application-qbdp.onrender.com/api";
 
 export const AUTH_TOKEN_KEY = "weather_app_token";
 export const UNIT_STORAGE_KEY = "weather_app_unit";
@@ -19,7 +21,6 @@ export const WIND_UNIT = {
   [UNITS.IMPERIAL]: "mph",
 };
 
-// Internal weather categories the animation layer understands.
 export const WEATHER_CONDITIONS = {
   CLEAR: "clear",
   CLOUDS: "clouds",

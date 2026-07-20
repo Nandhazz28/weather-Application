@@ -6,7 +6,7 @@ const shapeEntry = (entry) => ({
   feelsLike: entry.main.feels_like,
   humidity: entry.main.humidity,
   windSpeed: entry.wind.speed,
-  pop: entry.pop || 0, // probability of precipitation
+  pop: entry.pop || 0,
   condition: {
     id: entry.weather[0].id,
     main: entry.weather[0].main,
@@ -15,8 +15,6 @@ const shapeEntry = (entry) => ({
   },
 });
 
-// Groups the 3-hour forecast entries into per-day summaries
-// (min/max temp, dominant condition at midday).
 const buildDailySummary = (list) => {
   const byDate = new Map();
 
@@ -28,7 +26,6 @@ const buildDailySummary = (list) => {
 
   return Array.from(byDate.entries()).map(([date, entries]) => {
     const temps = entries.map((e) => e.main.temp);
-    // prefer the entry closest to midday as representative of the day
     const midday = entries.reduce((closest, e) => {
       const hour = Number(e.dt_txt.split(" ")[1].split(":")[0]);
       const closestHour = Number(closest.dt_txt.split(" ")[1].split(":")[0]);
@@ -57,8 +54,8 @@ export const getForecast = async (lat, lon, units = "metric") => {
     params: { lat, lon, units },
   });
 
-  const hourly = data.list.slice(0, 16).map(shapeEntry); // next 48 hours (3h steps)
-  const daily = buildDailySummary(data.list).slice(0, 5); // 5 day outlook
+  const hourly = data.list.slice(0, 16).map(shapeEntry);
+  const daily = buildDailySummary(data.list).slice(0, 5); 
 
   return {
     cityName: data.city.name,

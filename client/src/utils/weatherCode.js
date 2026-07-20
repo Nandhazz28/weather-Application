@@ -1,7 +1,5 @@
 import { WEATHER_CONDITIONS } from "./constants.js";
 
-// Maps an OpenWeather "main" condition + day/night flag to one of the
-// internal categories the animation layer (animations/) knows how to render.
 export const resolveWeatherCategory = (conditionMain, isDay = true) => {
   const main = (conditionMain || "").toLowerCase();
 

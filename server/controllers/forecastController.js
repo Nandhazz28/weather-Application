@@ -3,7 +3,6 @@ import { searchLocations } from "../services/geocode.service.js";
 import { asyncHandler } from "../utils/asyncHandler.js";
 import { ApiError } from "../utils/apiError.js";
 
-// GET /api/forecast?lat=&lon=&units=   OR   ?city=&units=
 export const getForecastData = asyncHandler(async (req, res) => {
   const { lat, lon, city, units = "metric" } = req.query;
 

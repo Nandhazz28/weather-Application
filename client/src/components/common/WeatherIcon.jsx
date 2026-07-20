@@ -1,5 +1,3 @@
-// Renders a simple inline SVG glyph for a given weather icon key
-// (see utils/weatherIcon.js for how the key is derived).
 const ICON_PATHS = {
   clear: (
     <>

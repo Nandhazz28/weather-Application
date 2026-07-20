@@ -2,8 +2,6 @@ import { useEffect, useRef } from "react";
 
 const DROP_COUNT = 180;
 
-// Canvas-based rain: cheap per-frame cost even with a couple hundred drops,
-// which keeps this smooth at 60fps compared to animating that many DOM nodes.
 const Rain = () => {
   const canvasRef = useRef(null);
 

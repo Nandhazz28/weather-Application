@@ -1,7 +1,6 @@
 import { weatherApiClient } from "../config/weatherApi.js";
 import { ApiError } from "../utils/apiError.js";
 
-// Forward geocoding: turn a free-text city query into coordinates.
 export const searchLocations = async (query, limit = 5) => {
   const { data } = await weatherApiClient.get("/geo/1.0/direct", {
     params: { q: query, limit },
@@ -20,7 +19,6 @@ export const searchLocations = async (query, limit = 5) => {
   }));
 };
 
-// Reverse geocoding: turn coordinates into a human-readable place name.
 export const reverseGeocode = async (lat, lon) => {
   const { data } = await weatherApiClient.get("/geo/1.0/reverse", {
     params: { lat, lon, limit: 1 },

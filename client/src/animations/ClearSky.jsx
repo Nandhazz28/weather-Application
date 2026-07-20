@@ -23,7 +23,6 @@ const ClearSky = () => (
       </div>
     </div>
 
-    {/* distant haze near the horizon */}
     <div
       className="absolute inset-x-0 bottom-0 h-1/3"
       style={{ background: "linear-gradient(180deg, transparent, rgba(255,240,210,0.35))" }}

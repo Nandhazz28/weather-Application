@@ -1,7 +1,5 @@
 import { cacheGet, cacheSet } from "../services/cache.service.js";
 
-// Caches successful JSON responses per full URL (including query string).
-// Usage: router.get("/current", cacheMiddleware(600), controller)
 export const cacheMiddleware = (ttlSeconds = 600) => (req, res, next) => {
   const key = req.originalUrl;
   const cached = cacheGet(key);

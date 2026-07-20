@@ -1,10 +1,3 @@
-// Maps an OpenWeather condition-code (the numeric `id` field on a weather
-// condition object, e.g. 200, 500, 800) to one of the icon keys understood
-// by <WeatherIcon /> (components/common/WeatherIcon.jsx).
-//
-// Reference ranges (OpenWeather): https://openweathermap.org/weather-conditions
-//   2xx thunderstorm | 3xx drizzle | 5xx rain | 6xx snow
-//   7xx atmosphere (fog/mist/haze/dust) | 800 clear | 80x clouds
 export const getWeatherIconKey = (conditionId) => {
   const id = Number(conditionId);
 

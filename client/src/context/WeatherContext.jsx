@@ -49,7 +49,6 @@ export const WeatherProvider = ({ children }) => {
     }
   }, []);
 
-  // Re-fetch whenever the selected location or unit preference changes.
   useEffect(() => {
     if (location) loadWeather(location, unit);
   }, [location, unit, loadWeather]);

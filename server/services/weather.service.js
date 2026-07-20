@@ -1,6 +1,5 @@
 import { weatherApiClient } from "../config/weatherApi.js";
 
-// Current weather conditions for a coordinate pair.
 export const getCurrentWeather = async (lat, lon, units = "metric") => {
   const { data } = await weatherApiClient.get("/data/2.5/weather", {
     params: { lat, lon, units },
@@ -35,7 +34,6 @@ export const getCurrentWeather = async (lat, lon, units = "metric") => {
   };
 };
 
-// Air quality index + pollutant breakdown for a coordinate pair.
 export const getAirQuality = async (lat, lon) => {
   const { data } = await weatherApiClient.get("/data/2.5/air_pollution", {
     params: { lat, lon },
@@ -44,7 +42,7 @@ export const getAirQuality = async (lat, lon) => {
   const entry = data.list[0];
 
   return {
-    aqi: entry.main.aqi, // 1 (Good) - 5 (Very Poor)
+    aqi: entry.main.aqi,
     components: entry.components,
     measuredAt: entry.dt,
   };

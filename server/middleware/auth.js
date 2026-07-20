@@ -10,7 +10,6 @@ const getTokenFromHeader = (req) => {
   return null;
 };
 
-// Requires a valid JWT. Rejects the request if missing/invalid.
 export const protect = asyncHandler(async (req, res, next) => {
   const token = getTokenFromHeader(req);
   if (!token) throw new ApiError(401, "Not authorized, no token provided");
@@ -26,8 +25,6 @@ export const protect = asyncHandler(async (req, res, next) => {
   }
 });
 
-// Attaches req.user if a valid token is present, but never blocks the request.
-// Useful for endpoints that behave differently for logged-in users (e.g. search history).
 export const optionalAuth = asyncHandler(async (req, res, next) => {
   const token = getTokenFromHeader(req);
   if (!token) return next();
@@ -37,7 +34,6 @@ export const optionalAuth = asyncHandler(async (req, res, next) => {
     const user = await User.findById(decoded.id);
     if (user) req.user = user;
   } catch {
-    // silently ignore invalid tokens for optional auth
   }
   next();
 });

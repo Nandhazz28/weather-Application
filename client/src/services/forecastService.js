@@ -1,6 +1,5 @@
 import { api } from "./api.js";
 
-// Fetch 5-day forecast
 export const fetchForecast = async ({
   lat,
   lon,

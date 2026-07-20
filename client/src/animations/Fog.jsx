@@ -2,8 +2,6 @@ import { useMemo } from "react";
 
 const BAND_COUNT = 5;
 
-// Layered translucent bands drifting slowly at different speeds/opacities
-// to suggest rolling fog without any per-frame JS.
 const Fog = () => {
   const bands = useMemo(
     () =>

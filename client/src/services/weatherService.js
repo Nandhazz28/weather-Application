@@ -1,6 +1,5 @@
 import { api } from "./api.js";
 
-// Fetch current weather
 export const fetchCurrentWeather = async ({
   lat,
   lon,
@@ -16,7 +15,6 @@ export const fetchCurrentWeather = async ({
   return data.data;
 };
 
-// Fetch air quality
 export const fetchAirQuality = async ({ lat, lon }) => {
   const { data } = await api.get("/weather/air-quality", {
     params: { lat, lon },

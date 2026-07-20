@@ -4,7 +4,6 @@ import { SearchHistory } from "../models/SearchHistory.js";
 import { asyncHandler } from "../utils/asyncHandler.js";
 import { ApiError } from "../utils/apiError.js";
 
-// GET /api/weather/current?lat=&lon=&units=   OR   ?city=&units=
 export const getWeather = asyncHandler(async (req, res) => {
   const { lat, lon, city, units = "metric" } = req.query;
 
@@ -20,7 +19,6 @@ export const getWeather = asyncHandler(async (req, res) => {
 
   const weather = await getCurrentWeather(coords.lat, coords.lon, units);
 
-  // Log search history for authenticated users (fire-and-forget, non-blocking for the response)
   if (req.user) {
     SearchHistory.create({
       user: req.user._id,

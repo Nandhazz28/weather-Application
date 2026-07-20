@@ -2,13 +2,11 @@ import { FavoriteCity } from "../models/FavoriteCity.js";
 import { asyncHandler } from "../utils/asyncHandler.js";
 import { ApiError } from "../utils/apiError.js";
 
-// GET /api/favorites
 export const getFavorites = asyncHandler(async (req, res) => {
   const favorites = await FavoriteCity.find({ user: req.user._id }).sort({ createdAt: -1 });
   res.status(200).json({ success: true, data: favorites });
 });
 
-// POST /api/favorites
 export const addFavorite = asyncHandler(async (req, res) => {
   const { cityName, country, state, lat, lon } = req.body;
 
