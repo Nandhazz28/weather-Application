@@ -35,11 +35,18 @@ app.get("/", (req, res) => {
   res.status(200).json({ success: true, message: "Weather API is running" });
 });
 
+// API routes
 app.use("/api/weather", weatherRoutes);
 app.use("/api/forecast", forecastRoutes);
 app.use("/api/location", locationRoutes);
 app.use("/api/users", userRoutes);
 app.use("/api/favorites", favoritesRoutes);
+
+app.use("/weather", weatherRoutes);
+app.use("/forecast", forecastRoutes);
+app.use("/location", locationRoutes);
+app.use("/users", userRoutes);
+app.use("/favorites", favoritesRoutes);
 
 app.use(notFound);
 app.use(errorHandler);

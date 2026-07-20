@@ -18,7 +18,6 @@ const CloudShape = ({ top, scale, duration, delay, opacity }) => (
   </div>
 );
 
-// Layered clouds drifting at different speeds/depths for a soft parallax effect.
 const Clouds = () => {
   const clouds = useMemo(
     () =>
