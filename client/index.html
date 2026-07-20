@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Weathervane</title>
+    <!--
+      Applies the resolved theme to <html> before React mounts (and before
+      first paint), so there is never a flash of the wrong theme on load.
+      Mirrors the exact resolution logic in src/context/ThemeContext.jsx —
+      keep the two in sync if that logic ever changes.
+    -->
+    <script>
+      (function () {
+        try {
+          var STORAGE_KEY = "weather_app_theme";
+          var stored = localStorage.getItem(STORAGE_KEY);
+          var systemPrefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+          var resolved =
+            stored === "light" || stored === "dark" ? stored : systemPrefersDark ? "dark" : "light";
+          document.documentElement.dataset.theme = resolved;
+        } catch (e) {
+          document.documentElement.dataset.theme = "dark";
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
